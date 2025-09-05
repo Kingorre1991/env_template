@@ -1,0 +1,25 @@
+
+# Python bytecode and cache ----------------
+__pycache__/
+*.py[cod]
+# Virtual environments ----------------
+.venv/
+
+# Build artifacts ----------------
+dist/
+build/
+
+# Tool caches ----------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets ----------------
+.env
+
+# Git-related files ------------------
+.git/
+
+# Editor and IDE configs ----------------
+.vscode/
+.github/

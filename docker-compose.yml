@@ -1,0 +1,40 @@
+services:
+  app:  # prod: only prod dependencies
+    build:
+      context: .
+      target: app        # take Stage 2A
+    image: python-lab:prod
+    env_file: [.env]
+    command: ["hello", "Docker"]
+    depends_on:
+      db:
+        condition: service_healthy
+    # ports:
+    #   - "8000:8000"
+
+  app-dev:  # dev: prod + pytest/ruff/mypy
+    build:
+      context: .
+      target: app-dev    # take Stage 2B
+    image: python-lab:dev
+    env_file: [.env]
+    volumes:
+      - ./:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/bin/bash"]
+    tty: true
+
+  db:
+    image: postgres:16-alpine
+    env_file: [.env]
+    volumes:
+      - /home/docker-db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
