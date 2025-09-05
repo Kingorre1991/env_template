@@ -47,6 +47,7 @@ strict = true
 warn_unused_configs = true
 disallow_untyped_defs = true
 no_implicit_optional = true
+files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
 disallow_untyped_decorators = false
 exclude = ["^.venv/"]
